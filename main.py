@@ -7,12 +7,16 @@ def home():
     return render_template("home.html")
 
 
-@app.route("/api/v1/<station>/<date>")
-def about(station, date):
-    temperature = 23
-    return {"station": station, "date": date,
-            "temperature": temperature}
+@app.route('/api/v1/<word>/')
+def api(word):
+    definition = word.upper()
+    result_dictionary = {'word' : word, 'definition': definition}
+    return result_dictionary
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5001)
